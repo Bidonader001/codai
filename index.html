@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CODAI — Custom Web, Desktop Apps & AI Solutions</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght=300;400;500;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body, html {
+            height: 100%;
+            background-color: #05070a;
+            font-family: 'Inter', sans-serif;
+            color: #ffffff;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Fixed background animated canvas */
+        #gradient-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        /* Content Overlay Wrapper */
+        .page-wrapper {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Top Navigation Bar */
+        .header {
+            width: 100%;
+            padding: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-text {
+            font-size: 2rem;
+            font-weight: 300;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            opacity: 0.95;
+            user-select: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 400;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #ffffff;
+        }
+
+        .cta-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 12px 24px;
+            border-radius: 8px;
+            color: #ffffff;
+            font-weight: 500;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-btn:hover {
+            background: #ffffff;
+            color: #05070a;
+            border-color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            max-width: 950px;
+            margin: 80px auto 60px auto;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero h2 {
+            font-size: 4rem;
+            font-weight: 300;
+            line-height: 1.15;
+            letter-spacing: -0.03em;
+            margin-bottom: 24px;
+        }
+
+        .hero h2 span {
+            font-weight: 500;
+            background: linear-gradient(45deg, rgba(0, 191, 255, 1), rgba(127, 255, 0, 1));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: rgba(255, 255, 255, 0.6);
+            font-weight: 300;
+            max-width: 680px;
+            margin: 0 auto 40px auto;
+            line-height: 1.6;
+        }
+
+        /* Core Services Grid */
+        .info-grid {
+            max-width: 1100px;
+            margin: 0 auto 80px auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            padding: 0 20px;
+            width: 100%;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 16px;
+            padding: 40px 32px;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(0, 191, 255, 0.3);
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .card-icon {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, rgba(0, 191, 255, 1), rgba(48, 213, 200, 1));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        .card h3 {
+            font-size: 1.35rem;
+            font-weight: 500;
+            margin-bottom: 14px;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.45);
+            line-height: 1.6;
+            font-weight: 300;
+        }
+
+        /* Tech Stack / Badge Section */
+        .tech-section {
+            max-width: 800px;
+            margin: 0 auto 100px auto;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .tech-section h4 {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: rgba(255, 255, 255, 0.4);
+            margin-bottom: 24px;
+        }
+
+        .tech-badges {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .badge {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 400;
+        }
+
+        /* Premium Lead-Gen Contact Form */
+        .contact-section {
+            max-width: 600px;
+            margin: 0 auto 120px auto;
+            padding: 0 20px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .contact-section h2 {
+            font-size: 2.2rem;
+            font-weight: 400;
+            margin-bottom: 16px;
+            letter-spacing: -0.02em;
+        }
+
+        .contact-section p {
+            color: rgba(255, 255, 255, 0.5);
+            margin-bottom: 32px;
+            font-weight: 300;
+        }
+
+        .contact-form {
+            background: rgba(5, 7, 10, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            text-align: left;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 14px;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: rgba(0, 191, 255, 0.8);
+        }
+
+        /* Custom Social Footer links */
+        .footer {
+            width: 100%;
+            padding: 40px;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .footer a {
+            color: #7fff00;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        @media (max-width: 900px) {
+            .info-grid { grid-template-columns: 1fr; }
+            .hero h2 { font-size: 2.8rem; }
+            .header { padding: 25px; }
+            .logo-text { font-size: 1.5rem; }
+            .nav-links a { display: none; }
+            .contact-form { padding: 24px; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="gradient-canvas"></canvas>
+
+    <div class="page-wrapper">
+        
+        <header class="header">
+            <h1 class="logo-text">CODAI</h1>
+            <nav class="nav-links">
+                <a href="#services">Capabilities</a>
+                <a href="#tech">Our Stack</a>
+                <a href="#contact">Start Project</a>
+                <a href="https://www.instagram.com/codai_eg/" target="_blank" class="cta-btn">Follow @codai_eg</a>
+            </nav>
+        </header>
+
+        <section class="hero">
+            <h2>We build digital products <span>worth remembering</span>.</h2>
+            <p>CODAI is an elite production studio engineering custom web spaces, robust native desktop ecosystems, and tailor-fit machine learning integrations.</p>
+            <a href="#contact" class="cta-btn" style="padding: 16px 36px; font-size: 1rem; background: #ffffff; color: #05070a; border-color: #ffffff;">Work With Us</a>
+        </section>
+
+        <section class="info-grid" id="services">
+            <div class="card">
+                <div class="card-icon">✦</div>
+                <h3>Bespoke Web Engineering</h3>
+                <p>No generic builders. We hand-write immersive websites, web apps, and web frontends optimized for flawless animation metrics and premium branding appeal.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">⚡</div>
+                <h3>Native Desktop Applications</h3>
+                <p>Heavy-duty systems engineered natively for macOS and Windows. Built for custom enterprise logic, background processing, and complete tool integration.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">👁</div>
+                <h3>Tailored AI Solutions</h3>
+                <p>We train, embed, and deploy specialized AI engines, automated agents, and smart algorithmic processes tailored straight to your workflow metrics.</p>
+            </div>
+        </section>
+
+        <section class="tech-section" id="tech">
+            <h4>Engineered with Industry Standards</h4>
+            <div class="tech-badges">
+                <div class="badge">React / Next.js</div>
+                <div class="badge">Electron (Desktop)</div>
+                <div class="badge">Node.js</div>
+                <div class="badge">Python / AI Engine</div>
+                <div class="badge">TypeScript</div>
+                <div class="badge">TailwindCSS</div>
+                <div class="badge">WebSockets</div>
+            </div>
+        </section>
+
+        <section class="contact-section" id="contact">
+            <h2>Let’s build something incredible</h2>
+            <p>Tell us about your web, desktop, or AI project requirements and get a dedicated breakdown estimation.</p>
+            
+            <form class="contact-form" onsubmit="event.preventDefault(); alert('Message sent successfully! Your CODAI coordinator will touch base shortly.');">
+                <div class="form-group">
+                    <label>Your Name / Company</label>
+                    <input type="text" placeholder="e.g., Omar / TechCorp" required>
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" placeholder="name@company.com" required>
+                </div>
+                <div class="form-group">
+                    <label>What are we building?</label>
+                    <textarea rows="4" placeholder="Briefly describe your custom web page, desktop application, or AI solution project context..." required></textarea>
+                </div>
+                <button type="submit" class="cta-btn" style="width:100%; text-align:center; background: linear-gradient(45deg, rgba(0, 191, 255, 1), rgba(127, 255, 0, 1)); color:#000000; font-weight:600; border:none;">Send Inquiry</button>
+            </form>
+        </section>
+
+        <footer class="footer">
+            <p>© 2026 CODAI. Handcrafted in Egypt. Connect with us on Instagram <a href="https://www.instagram.com/codai_eg/" target="_blank">@codai_eg</a></p>
+        </footer>
+
+    </div>
+
+    <script>
+        const canvas = document.getElementById('gradient-canvas');
+        const ctx = canvas.getContext('2d');
+
+        let width = canvas.width = window.innerWidth;
+        let height = canvas.height = window.innerHeight;
+
+        let time = 0;
+        const waveSpeed = 0.0025; 
+
+        // Refactored palettes matching your brand image's exact RGBA targets
+        const colorPalettes = [
+            {
+                colors: [
+                    'rgba(0, 191, 255, 0.40)',    // Deep Sky Blue
+                    'rgba(48, 213, 200, 0.28)',   // Turquoise / Cyan-Teal
+                    'rgba(20, 50, 70, 0.12)',     // Deep Sea Shadow
+                    'rgba(5, 7, 10, 0)'
+                ]
+            },
+            {
+                colors: [
+                    'rgba(50, 205, 50, 0.35)',    // Lime / Emerald Accent
+                    'rgba(48, 213, 200, 0.25)',   // Soft Turquoise Blend
+                    'rgba(15, 45, 35, 0.10)',     // Dark Emerald Mist
+                    'rgba(5, 7, 10, 0)'
+                ]
+            },
+            {
+                colors: [
+                    'rgba(127, 255, 0, 0.35)',    // Vibrant Chartreuse / Green-Yellow
+                    'rgba(0, 191, 255, 0.25)',    // Intersecting Sky Blue Core
+                    'rgba(10, 40, 50, 0.10)',     // Transitional Void Shadow
+                    'rgba(5, 7, 10, 0)'
+                ]
+            },
+            {
+                colors: [
+                    'rgba(48, 213, 200, 0.40)',   // Bright Cyan-Teal Peak
+                    'rgba(127, 255, 0, 0.25)',    // Vibrant Lime Base
+                    'rgba(20, 55, 40, 0.15)',     // Low Jungle Tone
+                    'rgba(5, 7, 10, 0)'
+                ]
+            },
+            {
+                colors: [
+                    'rgba(255, 110, 40, 0.45)',   // Hot Orange
+                    'rgba(220, 80, 30, 0.33)',    // Burnt Orange
+                    'rgba(70, 40, 30, 0.15)',     // Shadow Rust
+                    'rgba(5, 7, 10, 0)'
+                ]
+            },
+        ];
+
+        window.addEventListener('resize', () => {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        });
+
+        function interpolateColor(color1, color2, factor) {
+            const match1 = color1.match(/rgba\((\d+),\s*(\d+),\s*(\d+),\s*([\d.]+)\)/);
+            const match2 = color2.match(/rgba\((\d+),\s*(\d+),\s*(\d+),\s*([\d.]+)\)/);
+
+            const r = Math.round(parseInt(match1[1]) + (parseInt(match2[1]) - parseInt(match1[1])) * factor);
+            const g = Math.round(parseInt(match1[2]) + (parseInt(match2[2]) - parseInt(match1[2])) * factor);
+            const b = Math.round(parseInt(match1[3]) + (parseInt(match2[3]) - parseInt(match1[3])) * factor);
+            const a = parseFloat(match1[4]) + (parseFloat(match2[4]) - parseFloat(match1[4])) * factor;
+
+            return `rgba(${r}, ${g}, ${b}, ${a})`;
+        }
+
+        function animate() {
+            time += waveSpeed;
+
+            const cycleSpeedFactor = time / 0.0015 / 2200;
+            const paletteIndex = Math.floor(cycleSpeedFactor % colorPalettes.length);
+            const nextPaletteIndex = (paletteIndex + 1) % colorPalettes.length;
+            const transitionFactor = (cycleSpeedFactor % 1);
+
+            const currentPalette = colorPalettes[paletteIndex].colors;
+            const nextPalette = colorPalettes[nextPaletteIndex].colors;
+
+            const colors = currentPalette.map((color, idx) => 
+                interpolateColor(color, nextPalette[idx], transitionFactor)
+            );
+
+            const waveX = (width / 2) + Math.sin(time * 1.2) * (width * 0.35);
+            const waveY = (height * 0.8) + Math.cos(time * 1.6) * (height * 0.12);
+
+            ctx.fillStyle = '#05070a';
+            ctx.fillRect(0, 0, width, height);
+
+            const glowRadius = Math.max(width, height) * 0.8;
+
+            const gradient = ctx.createRadialGradient(
+                waveX, waveY, 0,
+                waveX, waveY, glowRadius
+            );
+
+            gradient.addColorStop(0, colors[0]);
+            gradient.addColorStop(0.25, colors[1]);
+            gradient.addColorStop(0.55, colors[2]);
+            gradient.addColorStop(1, colors[3]);
+
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, width, height);
+
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+    </script>
+</body>
+</html>
